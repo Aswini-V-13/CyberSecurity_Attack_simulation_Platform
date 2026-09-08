@@ -1,19 +1,51 @@
 import { Outlet, useLocation } from "react-router-dom";
 import { useState, useEffect } from "react";
+import { BadgeUnlockModal, UnlockedBadge } from "../components/badges/BadgeUnlockModal";
 
 export default function VulnLayout() {
   const [solved, setSolved] = useState(false);
+  const [unlockedBadges, setUnlockedBadges] = useState<UnlockedBadge[] | null>(null);
   const location = useLocation();
 
   useEffect(() => {
+    // 1. Start lab timer when sandbox loads
+    const token = localStorage.getItem('token');
+    const labSlug = location.pathname.split('/').pop();
+    if (token && labSlug) {
+      fetch('http://localhost:3000/api/progress/start', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify({ labSlug })
+      }).catch(() => {});
+    }
+
+    // 2. Active training heartbeat (every 60s)
+    const sendHeartbeat = () => {
+      if (token) {
+        fetch('http://localhost:3000/api/auth/heartbeat', {
+          method: 'POST',
+          headers: { 'Authorization': `Bearer ${token}` }
+        }).catch(() => {});
+      }
+    };
+    const heartbeatInterval = setInterval(sendHeartbeat, 60000);
+
     const handleLabSolved = async () => {
       setSolved(true);
       
-      const token = localStorage.getItem('token');
+      // Broadcast solve across browser tabs
+      try {
+        localStorage.setItem('csa_lab_solved', JSON.stringify({ slug: labSlug, timestamp: Date.now() }));
+      } catch (e) {
+        // ignore storage errors
+      }
+
       if (token) {
-        const labSlug = location.pathname.split('/').pop();
         try {
-          await fetch('http://localhost:3000/api/progress/complete', {
+          const res = await fetch('http://localhost:3000/api/progress/complete', {
             method: 'POST',
             headers: { 
               'Content-Type': 'application/json',
@@ -21,6 +53,11 @@ export default function VulnLayout() {
             },
             body: JSON.stringify({ labSlug })
           });
+          const data = await res.json();
+          const badges = data.newlyUnlockedBadges || data.newlyEarnedBadges;
+          if (data.ok && Array.isArray(badges) && badges.length > 0) {
+            setUnlockedBadges(badges);
+          }
         } catch (e) {
           console.error('Failed to save progress', e);
         }
@@ -28,8 +65,11 @@ export default function VulnLayout() {
     };
     
     window.addEventListener('lab-solved', handleLabSolved);
-    return () => window.removeEventListener('lab-solved', handleLabSolved);
-  }, [location]);
+    return () => {
+      window.removeEventListener('lab-solved', handleLabSolved);
+      clearInterval(heartbeatInterval);
+    };
+  }, [location.pathname]);
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 font-sans">
@@ -62,6 +102,14 @@ export default function VulnLayout() {
       <div className="flex-1 relative">
         <Outlet />
       </div>
+
+      {/* Achievement Unlock Celebration Modal */}
+      {unlockedBadges && (
+        <BadgeUnlockModal
+          badges={unlockedBadges}
+          onClose={() => setUnlockedBadges(null)}
+        />
+      )}
     </div>
   );
 }

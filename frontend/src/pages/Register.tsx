@@ -23,7 +23,7 @@ export default function Register() {
       const data = await res.json();
       
       if (data.ok) {
-        login(data.token, data.user);
+        login(data.token, data.user, data.refreshToken);
         navigate('/');
       } else {
         setError(data.message);
