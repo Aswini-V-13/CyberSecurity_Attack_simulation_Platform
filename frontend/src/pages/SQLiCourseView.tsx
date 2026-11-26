@@ -9,14 +9,14 @@ const MODULES = [
     title: '1. What is SQL Injection? (Beginner Foundations)',
     type: 'lesson',
     content: `
-# 🎓 Module 1: The Absolute Fundamentals of SQL Injection
+# Module 1: The Absolute Fundamentals of SQL Injection
 
-Welcome to the **CyberSec Academy SQL Injection Masterclass**! 
+Welcome to the **CyberForge SQL Injection Masterclass**! 
 If you have never touched a database, never written a line of backend code, or feel confused by web security terms, **do not worry**. This module starts from absolute ground zero and spoon-feeds you every concept.
 
 ---
 
-## 🏛️ Step 1: The 3-Tier Web Architecture (How Websites Actually Work)
+## Step 1: The 3-Tier Web Architecture (How Websites Actually Work)
 
 Before understanding how to break a website, you must understand how a normal website works. Modern web applications operate in **three distinct layers**:
 
@@ -46,7 +46,7 @@ Before understanding how to break a website, you must understand how a normal we
 
 ---
 
-## 🗄️ Step 2: What is a Database and What is SQL?
+## Step 2: What is a Database and What is SQL?
 
 Think of a **Database** as a giant digital filing cabinet. Inside this cabinet are **Tables** (like Excel spreadsheets).
 
@@ -70,7 +70,7 @@ SELECT * FROM vuln_users WHERE username = 'admin';
 
 ---
 
-## 💥 Step 3: The Fatal Mistake — String Concatenation
+## Step 3: The Fatal Mistake — String Concatenation
 
 How does a backend programmer write code to check your login? 
 
@@ -95,7 +95,7 @@ The database looks for a user named \`john\` whose password is \`secret123\`. Th
 
 ---
 
-## 😈 Step 4: The Hacker's Epiphany — What Happens If We Type a Quote?
+## Step 4: The Hacker's Epiphany — What Happens If We Type a Quote?
 
 What happens if an attacker types a single quotation mark (\`'\`) in the username field?
 
@@ -130,7 +130,7 @@ The backend says: *"Great, the database returned a user, you are logged in!"*
 
 ---
 
-## 🧠 Step 5: The Magic of Boolean Tautologies (\`' OR '1'='1\`)
+## Step 5: The Magic of Boolean Tautologies (\`' OR '1'='1\`)
 
 Another classic beginner attack uses Boolean logic.
 In mathematics and logic:
@@ -146,7 +146,7 @@ Because \`'1'='1'\` is unconditionally true, the database returns **every single
 
 ---
 
-## 🛡️ Step 6: How Do Professionals Fix This? (Parameterized Queries)
+## Step 6: How Do Professionals Fix This? (Parameterized Queries)
 
 Why did SQL Injection happen? Because **untrusted user input was treated as executable code instructions**.
 
@@ -171,14 +171,14 @@ db.query(query, [username, password]);
     labUrl: '/vuln/sqli-01',
     description: 'Bypass standard database login verification using classical Boolean tautologies and comment characters.',
     walkthrough: `
-# 🛠️ Lab 1 Walkthrough: Authentication Bypass (Spoon-Fed Step-by-Step)
+# Lab 1 Walkthrough: Authentication Bypass (Spoon-Fed Step-by-Step)
 
-### 🎯 Objective:
+### Objective:
 Log in as the **Administrator** without knowing the admin's password.
 
 ---
 
-### 🔍 1. Understanding the Target Endpoint
+### 1. Understanding the Target Endpoint
 In this lab, the backend route \`POST /api/sims/sqli/lab1/login\` receives your form data:
 \`\`\`typescript
 // backend/src/routes/sqli.demo.ts (Lab 1)
@@ -191,7 +191,7 @@ Notice the vulnerability: \`\${username}\` is interpolated directly between sing
 
 ---
 
-### 📝 2. Crafting the Attack Payload
+### 2. Crafting the Attack Payload
 Let's see what happens with two different payloads:
 
 #### Payload Option A (The Comment Terminator):
@@ -214,7 +214,7 @@ admin' OR '1'='1
 
 ---
 
-### 🚀 3. Step-by-Step Instructions
+### 3. Step-by-Step Instructions
 
 1. Click the **Launch Interactive Lab Sandbox** button above.
 2. A new tab will open to \`http://localhost:5173/vuln/sqli-01\`.
@@ -233,7 +233,7 @@ admin' OR '1'='1
 
 ---
 
-### ⚠️ Common Beginner Pitfalls:
+### Common Beginner Pitfalls:
 * **"Why didn't my password matter?"**: Because the \`--\` characters told the PostgreSQL engine to ignore the remainder of the query line. The password was never evaluated!
 * **"What if the database is MySQL?"**: In MySQL, \`--\` must be followed by a space (\`-- \`) or you can use the hash symbol (\`#\`). In PostgreSQL and SQLite, \`--\` works immediately.
 `
@@ -243,7 +243,7 @@ admin' OR '1'='1
     title: '2. Error-Based SQL Injection & Database Fingerprinting',
     type: 'lesson',
     content: `
-# 🔬 Module 2: Error-Based SQLi & Database Fingerprinting
+# Module 2: Error-Based SQLi & Database Fingerprinting
 
 In Module 1, we saw how SQLi can bypass authentication. But what if there is no login form? What if you are looking at an e-commerce product search or a blog?
 
@@ -251,7 +251,7 @@ Welcome to **Error-Based SQL Injection**!
 
 ---
 
-## 💥 What is Error-Based SQLi?
+## What is Error-Based SQLi?
 
 When a website has a bug in its code, the server might crash. 
 * A **secure** website catches the crash and displays a generic, friendly message: *"Oops! Something went wrong. Please try again later."*
@@ -265,7 +265,7 @@ Because database errors tell the attacker:
 
 ---
 
-## 🕵️ Step 1: The "Quote Probing" Technique
+## Step 1: The "Quote Probing" Technique
 
 How do professional penetration testers discover SQL injection in the wild?
 
@@ -295,7 +295,7 @@ If you see this error appear on a website, **the application is 100% vulnerable 
 
 ---
 
-## 🏷️ Step 2: Database Fingerprinting (Identifying the Technology)
+## Step 2: Database Fingerprinting (Identifying the Technology)
 
 Different databases use different functions and syntax. Once you confirm an injection point, you must identify what database engine is running:
 
@@ -317,14 +317,14 @@ In our training academy labs, the database is **PostgreSQL 15**.
     labUrl: '/vuln/sqli-02',
     description: 'Trigger a database syntax error in a product search engine, analyze the PostgreSQL error output, and bypass the query.',
     walkthrough: `
-# 🛠️ Lab 2 Walkthrough: Product Search Syntax Breaking
+# Lab 2 Walkthrough: Product Search Syntax Breaking
 
-### 🎯 Objective:
+### Objective:
 Test an e-commerce catalog search bar, trigger an intentional database syntax crash to prove vulnerability, and then repair the syntax to view all hidden catalog products.
 
 ---
 
-### 🔍 1. Backend Code Inspection
+### 1. Backend Code Inspection
 Inspect the backend endpoint in \`backend/src/routes/sqli.demo.ts\`:
 
 \`\`\`typescript
@@ -346,7 +346,7 @@ Notice that if \`pool.query()\` throws an error, the backend catches it and retu
 
 ---
 
-### 🚀 2. Step-by-Step Instructions
+### 2. Step-by-Step Instructions
 
 #### Step 1: Breaking the Query
 1. Click **Launch Interactive Lab Sandbox** above to open \`/vuln/sqli-02\`.
@@ -385,7 +385,7 @@ SELECT * FROM vuln_products WHERE name ILIKE '%%' OR '1'='1' --%'
     title: '3. UNION-Based SQL Injection (Data Exfiltration)',
     type: 'lesson',
     content: `
-# 📚 Module 3: UNION-Based SQL Injection
+# Module 3: UNION-Based SQL Injection
 
 Now that you know how to break a query and bypass authentication, it is time to learn the most powerful data extraction technique in cybersecurity: **UNION-Based SQL Injection**.
 
@@ -393,7 +393,7 @@ With UNION injection, an attacker forces the database to return data from **comp
 
 ---
 
-## 🔗 What is the SQL \`UNION\` Operator?
+## What is the SQL \`UNION\` Operator?
 
 In standard SQL, the \`UNION\` keyword combines the results of two or more \`SELECT\` queries into a single result table:
 
@@ -407,7 +407,7 @@ If this executes, the database will output product names alongside usernames, an
 
 ---
 
-## ⚖️ The Two Golden Rules of UNION Injection
+## The Two Golden Rules of UNION Injection
 
 A database will **strictly reject** a \`UNION\` query with an error unless two conditions are met:
 
@@ -425,7 +425,7 @@ A database will **strictly reject** a \`UNION\` query with an error unless two c
 
 ---
 
-## 🔢 Step 1: How to Determine the Number of Columns (\`ORDER BY\`)
+## Step 1: How to Determine the Number of Columns (\`ORDER BY\`)
 
 Before an attacker can exfiltrate data with UNION, they must figure out how many columns the original query has. We do this using the \`ORDER BY\` clause.
 
@@ -445,7 +445,7 @@ The exact moment it crashes at 5, we know with 100% certainty: **The query retur
 
 ---
 
-## 🗺️ Step 2: The System Catalog (\`information_schema\`)
+## Step 2: The System Catalog (\`information_schema\`)
 
 How does an attacker know what tables and columns exist in a database they have never seen before?
 
@@ -463,14 +463,14 @@ Once you know the tables and columns, you can extract any table you desire!
     labUrl: '/vuln/sqli-03',
     description: 'Use ORDER BY to calculate column count, bypass keyword filters with case alternation, and UNION exfiltrate administrator passwords.',
     walkthrough: `
-# 🛠️ Lab 3 Walkthrough: UNION Data Exfiltration & WAF Bypass
+# Lab 3 Walkthrough: UNION Data Exfiltration & WAF Bypass
 
-### 🎯 Objective:
+### Objective:
 Extract the secret administrator password from the \`vuln_users\` table using a \`UNION SELECT\` payload.
 
 ---
 
-### 🔍 1. Understanding the Challenge
+### 1. Understanding the Challenge
 In this lab, the backend inspects product details by ID: \`GET /api/sims/sqli/lab3/product/:id\`.
 However, the developer installed a basic filter that blocks the exact uppercase keywords \`UNION\` and \`SELECT\`.
 
@@ -483,7 +483,7 @@ if (id.includes('UNION') || id.includes('SELECT')) {
 const query = \`SELECT id, name, description, price FROM vuln_products WHERE id = \${id}\`;
 \`\`\`
 
-### 💡 The Filter Bypass:
+### The Filter Bypass:
 The filter only checks for uppercase \`UNION\` and \`SELECT\`! 
 SQL is **case-insensitive**. Therefore, writing:
 \`\`\`text
@@ -493,7 +493,7 @@ Completely bypasses the filter while PostgreSQL executes it flawlessly!
 
 ---
 
-### 🚀 2. Step-by-Step Solution
+### 2. Step-by-Step Solution
 
 1. Open the lab sandbox: \`http://localhost:5173/vuln/sqli-03\`.
 2. Notice the original query selects **4 columns**:
@@ -521,7 +521,7 @@ Completely bypasses the filter while PostgreSQL executes it flawlessly!
     title: '4. Boolean-Based Blind SQLi: Extracting Data in the Dark',
     type: 'lesson',
     content: `
-# 🕶️ Module 4: Boolean-Based Blind SQL Injection
+# Module 4: Boolean-Based Blind SQL Injection
 
 What happens if a website is vulnerable to SQL Injection, but:
 * It does **NOT** display database errors on the screen.
@@ -532,7 +532,7 @@ This is called **Blind SQL Injection**. You cannot see the data directly, but yo
 
 ---
 
-## 🎮 The Game of 20 Questions
+## The Game of 20 Questions
 
 Imagine playing a game where your friend thinks of a secret password. You can only ask Yes/No questions:
 * *"Is the first letter greater than 'M'?"* -> *"No."* (Now you eliminated half the alphabet!)
@@ -543,7 +543,7 @@ By asking binary true/false questions, you can guess any character in just 5 to 
 
 ---
 
-## 🧩 How Boolean Blind SQLi Works in Practice
+## How Boolean Blind SQLi Works in Practice
 
 Imagine an application endpoint that checks if a user ID is registered:
 \`\`\`sql
@@ -564,7 +564,7 @@ If an attacker inputs:
 
 ---
 
-## 🔍 Extracting Characters Bit-by-Bit (\`SUBSTRING\` & \`ASCII\`)
+## Extracting Characters Bit-by-Bit (\`SUBSTRING\` & \`ASCII\`)
 
 In PostgreSQL:
 * \`SUBSTRING(password, 1, 1)\`: Takes the 1st character of the password.
@@ -587,14 +587,14 @@ Automated tools like **sqlmap** ask thousands of these questions per second to e
     labUrl: '/vuln/sqli-04',
     description: 'Use Boolean subqueries to extract administrator data through conditional true/false response states.',
     walkthrough: `
-# 🛠️ Lab 4 Walkthrough: Boolean Blind SQLi
+# Lab 4 Walkthrough: Boolean Blind SQLi
 
-### 🎯 Objective:
+### Objective:
 Exfiltrate data using Boolean condition inference when no query results are rendered.
 
 ---
 
-### 🔍 1. Analyzing the Endpoint
+### 1. Analyzing the Endpoint
 In \`/vuln/sqli-04\`, you have a user lookup input:
 \`\`\`typescript
 const query = \`SELECT id, username FROM vuln_users WHERE id = \${id}\`;
@@ -605,7 +605,7 @@ const query = \`SELECT id, username FROM vuln_users WHERE id = \${id}\`;
 
 ---
 
-### 🚀 2. Step-by-Step Solution
+### 2. Step-by-Step Solution
 
 1. Open \`/vuln/sqli-04\`.
 2. Test a TRUE condition:
@@ -636,7 +636,7 @@ const query = \`SELECT id, username FROM vuln_users WHERE id = \${id}\`;
     title: '5. Numeric SQL Injection Without Quotes',
     type: 'lesson',
     content: `
-# 🔢 Module 5: Numeric Context Injection
+# Module 5: Numeric Context Injection
 
 A common misconception among beginner developers is: *"If I don't use single quotes in my query, SQL injection is impossible!"*
 
@@ -644,7 +644,7 @@ This is completely false. In fact, **numeric context SQL injection is even easie
 
 ---
 
-## 🔍 String vs. Numeric Contexts
+## String vs. Numeric Contexts
 
 ### String Context (Needs Quotes):
 \`\`\`sql
@@ -673,14 +673,14 @@ Because there were no quotes, the input is immediately executed as raw SQL logic
     labUrl: '/vuln/sqli-05',
     description: 'Inject SQL fragments into an unquoted numeric price filter parameter to bypass constraints.',
     walkthrough: `
-# 🛠️ Lab 5 Walkthrough: Numeric Filter Bypass
+# Lab 5 Walkthrough: Numeric Filter Bypass
 
-### 🎯 Objective:
+### Objective:
 Bypass an unquoted numeric price filter to extract all catalog items regardless of cost.
 
 ---
 
-### 🔍 1. Vulnerability Anatomy
+### 1. Vulnerability Anatomy
 In \`backend/src/routes/sqli.demo.ts\`:
 \`\`\`typescript
 router.get('/lab5/filter', async (req, res) => {
@@ -693,7 +693,7 @@ router.get('/lab5/filter', async (req, res) => {
 
 ---
 
-### 🚀 2. Step-by-Step Solution
+### 2. Step-by-Step Solution
 
 1. Open \`/vuln/sqli-05\`.
 2. Notice the price slider/input. If you enter \`10\`, only items under $10 show.
@@ -711,13 +711,13 @@ router.get('/lab5/filter', async (req, res) => {
     title: '6. Modern REST API & JSON Body Injections',
     type: 'lesson',
     content: `
-# 🌐 Module 6: REST API & JSON Payload SQLi
+# Module 6: REST API & JSON Payload SQLi
 
 In the modern era of Single Page Applications (SPAs built with React, Vue, Angular), client-server communication rarely happens through traditional HTML \`<form>\` submissions. Instead, applications send **JSON HTTP requests** using \`fetch()\` or \`axios\`.
 
 ---
 
-## 🚫 The Dangerous Illusion of Client-Side Form Validation
+## The Dangerous Illusion of Client-Side Form Validation
 
 Frontend developers often put validation on their inputs:
 \`\`\`html
@@ -741,14 +741,14 @@ If the backend server trusts the incoming JSON without using parameterized queri
     labUrl: '/vuln/sqli-06',
     description: 'Bypass client-side regex filters by posting malicious JSON payloads directly via API fetch.',
     walkthrough: `
-# 🛠️ Lab 6 Walkthrough: REST API JSON Injection
+# Lab 6 Walkthrough: REST API JSON Injection
 
-### 🎯 Objective:
+### Objective:
 Bypass client-side input restrictions by issuing an API request containing SQL injection payloads directly to the backend JSON endpoint.
 
 ---
 
-### 🔍 1. Backend Route Inspection
+### 1. Backend Route Inspection
 \`\`\`typescript
 router.post('/lab6/api-search', async (req, res) => {
   const { query: searchTerm } = req.body;
@@ -760,7 +760,7 @@ router.post('/lab6/api-search', async (req, res) => {
 
 ---
 
-### 🚀 2. Step-by-Step Solution
+### 2. Step-by-Step Solution
 
 1. Open \`/vuln/sqli-06\`.
 2. Notice the frontend input restricts characters, but provides a direct **REST API JSON Payload Console**.
@@ -780,7 +780,7 @@ router.post('/lab6/api-search', async (req, res) => {
     title: '7. Cookie-Based SQL Injection',
     type: 'lesson',
     content: `
-# 🍪 Module 7: Cookie-Based SQL Injection
+# Module 7: Cookie-Based SQL Injection
 
 Where can SQL Injection happen?
 Beginners assume it only happens in search bars and login fields. 
@@ -793,7 +793,7 @@ In reality, **SQL Injection can happen in ANY data input that reaches a database
 
 ---
 
-## 🔍 How Cookie SQLi Happens
+## How Cookie SQLi Happens
 
 When you visit a website, the server might set an analytics cookie to track returning visitors:
 \`\`\`http
@@ -823,14 +823,14 @@ Because developers mistakenly believe *"Users don't modify cookies"*, they forge
     labUrl: '/vuln/sqli-07',
     description: 'Inject SQL syntax through persistent tracking cookies to manipulate backend analytics records.',
     walkthrough: `
-# 🛠️ Lab 7 Walkthrough: Cookie-Based Injection
+# Lab 7 Walkthrough: Cookie-Based Injection
 
-### 🎯 Objective:
+### Objective:
 Inject a SQL payload into the \`tracking_id\` cookie to execute arbitrary database logic.
 
 ---
 
-### 🚀 1. Step-by-Step Solution
+### 1. Step-by-Step Solution
 
 1. Open \`/vuln/sqli-07\`.
 2. In the **Tracking Cookie Value** field, notice the default cookie value: \`a1b2c3d4e5\`.
@@ -851,7 +851,7 @@ Inject a SQL payload into the \`tracking_id\` cookie to execute arbitrary databa
     title: '8. Time-Based Blind SQLi: Forcing Database Latency',
     type: 'lesson',
     content: `
-# ⏱️ Module 8: Time-Based Blind SQLi (\`pg_sleep\`)
+# Module 8: Time-Based Blind SQLi (\`pg_sleep\`)
 
 What if a website reveals **absolutely nothing**?
 * No errors are returned.
@@ -862,7 +862,7 @@ Can you still extract the database? **YES! Through Time-Based Blind SQLi.**
 
 ---
 
-## ⏳ The Concept of Time-Delay Proofs
+## The Concept of Time-Delay Proofs
 
 If the application won't speak to you with words, you can make it speak to you with **time**.
 
@@ -890,14 +890,14 @@ That 3-second delay proves with 100% mathematical certainty that your SQL payloa
     labUrl: '/vuln/sqli-08',
     description: 'Inject PostgreSQL pg_sleep function calls to verify remote code execution through response latency.',
     walkthrough: `
-# 🛠️ Lab 8 Walkthrough: Time-Based Blind SQLi
+# Lab 8 Walkthrough: Time-Based Blind SQLi
 
-### 🎯 Objective:
+### Objective:
 Inject a \`pg_sleep(3)\` delay to trigger a 3000ms+ response latency and prove execution.
 
 ---
 
-### 🚀 1. Step-by-Step Solution
+### 1. Step-by-Step Solution
 
 1. Open \`/vuln/sqli-08\`.
 2. Notice the Order Status Lookup form.
@@ -915,7 +915,7 @@ Inject a \`pg_sleep(3)\` delay to trigger a 3000ms+ response latency and prove e
     title: '9. Header-Based Blind SQLi',
     type: 'lesson',
     content: `
-# 📡 Module 9: HTTP Header-Based Injection
+# Module 9: HTTP Header-Based Injection
 
 Every HTTP request includes multiple metadata headers sent by your browser:
 * \`User-Agent\`: Describes your browser and operating system.
@@ -938,14 +938,14 @@ If \`User-Agent\` is injected, an attacker can trigger blind SQL injection simpl
     labUrl: '/vuln/sqli-09',
     description: 'Exfiltrate data by injecting SQL syntax through HTTP User-Agent and tracking headers.',
     walkthrough: `
-# 🛠️ Lab 9 Walkthrough: Header-Based Injection
+# Lab 9 Walkthrough: Header-Based Injection
 
-### 🎯 Objective:
+### Objective:
 Inject SQL syntax into an HTTP telemetry header.
 
 ---
 
-### 🚀 1. Step-by-Step Solution
+### 1. Step-by-Step Solution
 
 1. Open \`/vuln/sqli-09\`.
 2. In the **User-Agent / Header** input box, enter:
@@ -961,13 +961,13 @@ Inject SQL syntax into an HTTP telemetry header.
     title: '10. Second-Order SQL Injection (The Delayed Time-Bomb)',
     type: 'lesson',
     content: `
-# 💣 Module 10: Second-Order SQL Injection
+# Module 10: Second-Order SQL Injection
 
 **Second-Order SQL Injection** is one of the most sophisticated vulnerabilities in web application security. It proves why simple input escaping is not enough.
 
 ---
 
-## ⏳ The Multi-Stage Architecture
+## The Multi-Stage Architecture
 
 In a Second-Order SQLi attack, the payload is executed in **two completely separate steps**:
 
@@ -995,14 +995,14 @@ Because the payload was safe when originally submitted, WAFs and input validatio
     labUrl: '/vuln/sqli-10',
     description: 'Store unescaped malicious inputs safely; trigger execution on profile view to extract secret administrator flags.',
     walkthrough: `
-# 🛠️ Lab 10 Walkthrough: Second-Order SQLi
+# Lab 10 Walkthrough: Second-Order SQLi
 
-### 🎯 Objective:
+### Objective:
 Store a second-order payload in your profile username, then view the profile to trigger the execution and extract the secret admin flag: \`CSA{S3C0ND_0RD3R_M4ST3R}\`.
 
 ---
 
-### 🚀 1. Step-by-Step Solution
+### 1. Step-by-Step Solution
 
 1. Open \`/vuln/sqli-10\`.
 2. In the **Edit Profile** tab, set the **Username** to:

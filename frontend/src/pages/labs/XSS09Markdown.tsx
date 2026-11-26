@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { ShieldAlert, Terminal, HelpCircle, Save } from 'lucide-react';
+import { ShieldAlert, Terminal, Save } from 'lucide-react';
 
 export default function XSS09Markdown() {
   const [bio, setBio] = useState('');
@@ -106,25 +106,19 @@ export default function XSS09Markdown() {
           )}
 
           <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-            <h3 className="font-bold text-slate-800 flex items-center gap-2">
-              <HelpCircle className="w-5 h-5 text-indigo-500" /> Instructions
-            </h3>
-            <p className="text-sm text-slate-600 leading-relaxed">
-              The markdown compiler handles bold formatting and headers but allows raw HTML tags to be rendered directly into the portfolio. Try to inject an HTML element that executes JavaScript.
-            </p>
-            <div className="bg-slate-50 p-4 rounded-xl border border-slate-100 space-y-2">
-              <div className="text-xs font-bold text-slate-400 uppercase tracking-wider">Your verification payload:</div>
-              <code className="block text-xs bg-slate-900 text-slate-300 p-3 rounded-lg overflow-x-auto break-all">
-                {`parent.postMessage({ type: 'xss-complete', token: '${solveToken}' }, '*')`}
-              </code>
-            </div>
+            {solveToken && (
+              <div className="flex items-center justify-between bg-slate-50 border border-slate-200 px-3.5 py-2.5 rounded-xl">
+                <span className="text-xs font-semibold text-slate-500">Your Verification Token:</span>
+                <code className="text-xs font-mono font-bold text-indigo-600 select-all bg-white px-2 py-0.5 rounded border border-slate-200">{solveToken}</code>
+              </div>
+            )}
 
-            <form onSubmit={handleUpdateBio} className="space-y-3 pt-2">
+            <form onSubmit={handleUpdateBio} className="space-y-3">
               <label className="block text-sm font-bold text-slate-700 uppercase tracking-wider">Bio Markdown input</label>
               <textarea
                 value={bio}
                 onChange={e => setBio(e.target.value)}
-                placeholder="e.g. # Hello World\nSome bio content with <img src=x onerror=... >"
+                placeholder="Write your markdown bio here..."
                 rows={4}
                 className="w-full px-4 py-3 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 required

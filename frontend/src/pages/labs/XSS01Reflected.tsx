@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Search, Terminal, HelpCircle, CheckCircle } from 'lucide-react';
+import { Search, Terminal, CheckCircle } from 'lucide-react';
 
 export default function XSS01Reflected() {
   const [query, setQuery] = useState('');
@@ -69,23 +69,7 @@ export default function XSS01Reflected() {
           )}
 
           <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-            <h3 className="font-bold text-slate-800 flex items-center gap-2">
-              <HelpCircle className="w-5 h-5 text-indigo-500" /> Instructions
-            </h3>
-            <p className="text-sm text-slate-600 leading-relaxed">
-              The search field in this page is vulnerable to Reflected XSS because it reflects your input back in the response raw without HTML escaping.
-            </p>
-            <div className="bg-slate-50 p-4 rounded-xl border border-slate-100 space-y-2">
-              <div className="text-xs font-bold text-slate-400 uppercase tracking-wider">Recommended Exploit Payload:</div>
-              <code className="block text-xs bg-slate-900 text-emerald-400 p-3 rounded-lg overflow-x-auto break-all font-mono select-all">
-                {`<img src=x onerror="parent.postMessage({ type: 'xss-complete' }, '*')">`}
-              </code>
-              <p className="text-xs text-slate-500">
-                Alternative: <code>{'<script>parent.postMessage({ type: \'xss-complete\' }, \'*\')</script>'}</code>
-              </p>
-            </div>
-
-            <form onSubmit={handleSearch} className="space-y-3 pt-2">
+            <form onSubmit={handleSearch} className="space-y-3">
               <label className="block text-sm font-bold text-slate-700 uppercase tracking-wider">Search Input</label>
               <div className="flex gap-2">
                 <div className="relative flex-1">
@@ -94,7 +78,7 @@ export default function XSS01Reflected() {
                     type="text"
                     value={query}
                     onChange={e => setQuery(e.target.value)}
-                    placeholder="<img src=x onerror=... >"
+                    placeholder="Enter search query..."
                     className="w-full pl-9 pr-4 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 font-mono text-xs"
                   />
                 </div>

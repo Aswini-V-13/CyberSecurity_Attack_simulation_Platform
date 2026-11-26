@@ -8,7 +8,7 @@ import {
 } from 'lucide-react';
 
 export default function AdminSOCDashboard() {
-  const { token } = useAuth();
+  const { token, logout } = useAuth();
   const navigate = useNavigate();
 
   // Dashboard Data State
@@ -54,6 +54,12 @@ export default function AdminSOCDashboard() {
           headers: { 'Authorization': `Bearer ${token}` }
         })
       ]);
+
+      if (sumRes.status === 401 || studRes.status === 401) {
+        logout();
+        navigate('/login?expired=true');
+        return;
+      }
 
       const sumData = await sumRes.json();
       const studData = await studRes.json();
@@ -480,18 +486,6 @@ export default function AdminSOCDashboard() {
               <option value="HOURS">Sort: Most Hours</option>
               <option value="NEWEST">Sort: Newest</option>
             </select>
-
-            <button
-              onClick={() => {
-                setAddUserError('');
-                setAddUserSuccess('');
-                setShowAddUserModal(true);
-              }}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 text-xs font-mono font-bold transition-all shadow-sm flex-shrink-0"
-            >
-              <UserPlus className="w-3.5 h-3.5 text-emerald-400" />
-              <span>+ Add Operator</span>
-            </button>
           </div>
         )}
       </div>

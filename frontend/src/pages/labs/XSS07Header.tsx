@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { ShieldAlert, Terminal, HelpCircle, Activity } from 'lucide-react';
+import { ShieldAlert, Terminal, Activity } from 'lucide-react';
 
 export default function XSS07Header() {
   const [meta, setMeta] = useState('');
@@ -111,27 +111,21 @@ export default function XSS07Header() {
           )}
 
           <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-            <h3 className="font-bold text-slate-800 flex items-center gap-2">
-              <HelpCircle className="w-5 h-5 text-indigo-500" /> Instructions
-            </h3>
-            <p className="text-sm text-slate-600 leading-relaxed">
-              The telemetry system logs and echoes the value of the custom <code>X-User-Metadata</code> HTTP header directly into the page.
-            </p>
-            <div className="bg-slate-50 p-4 rounded-xl border border-slate-100 space-y-2">
-              <div className="text-xs font-bold text-slate-400 uppercase tracking-wider">Your verification payload:</div>
-              <code className="block text-xs bg-slate-900 text-slate-300 p-3 rounded-lg overflow-x-auto break-all">
-                {`parent.postMessage({ type: 'xss-complete', token: '${solveToken}' }, '*')`}
-              </code>
-            </div>
+            {solveToken && (
+              <div className="flex items-center justify-between bg-slate-50 border border-slate-200 px-3.5 py-2.5 rounded-xl">
+                <span className="text-xs font-semibold text-slate-500">Your Verification Token:</span>
+                <code className="text-xs font-mono font-bold text-indigo-600 select-all bg-white px-2 py-0.5 rounded border border-slate-200">{solveToken}</code>
+              </div>
+            )}
 
-            <form onSubmit={handleSendTelemetry} className="space-y-3 pt-2">
+            <form onSubmit={handleSendTelemetry} className="space-y-3">
               <label className="block text-sm font-bold text-slate-700 uppercase tracking-wider">X-User-Metadata Header Value</label>
               <div className="flex gap-2">
                 <input
                   type="text"
                   value={meta}
                   onChange={e => setMeta(e.target.value)}
-                  placeholder="e.g. <img src=x onerror=... >"
+                  placeholder="Enter metadata value..."
                   className="flex-1 px-4 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
                   required
                 />

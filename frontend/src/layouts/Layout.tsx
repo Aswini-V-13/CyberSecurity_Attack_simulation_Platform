@@ -36,17 +36,25 @@ export default function Layout() {
     const token = localStorage.getItem('token');
     if (!token) return;
 
-    const sendHeartbeat = () => {
-      fetch('http://localhost:3000/api/auth/heartbeat', {
-        method: 'POST',
-        headers: { 'Authorization': `Bearer ${token}` }
-      }).catch(() => {});
+    const sendHeartbeat = async () => {
+      try {
+        const res = await fetch('http://localhost:3000/api/auth/heartbeat', {
+          method: 'POST',
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        if (res.status === 401) {
+          logout();
+          navigate('/login?expired=true');
+        }
+      } catch (err) {
+        // Network error
+      }
     };
 
     sendHeartbeat();
     const interval = setInterval(sendHeartbeat, 60000);
     return () => clearInterval(interval);
-  }, []);
+  }, [logout, navigate]);
 
   const handleLogout = () => {
     logout();
@@ -91,7 +99,7 @@ export default function Layout() {
                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
               </div>
               <span className="font-bold text-lg tracking-tight text-white">
-                CyberSec <span className="text-indigo-400">Academy</span>
+                Cyber<span className="text-indigo-400">Forge</span>
               </span>
             </Link>
             

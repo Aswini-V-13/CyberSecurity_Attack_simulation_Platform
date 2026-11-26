@@ -95,6 +95,15 @@ router.post('/lab2/comments', async (req, res) => {
   }
 });
 
+router.post('/lab2/reset', async (req, res) => {
+  try {
+    await pool.query('TRUNCATE xss_comments');
+    res.json({ ok: true });
+  } catch (err: any) {
+    res.status(500).json({ ok: false, error: err.message });
+  }
+});
+
 router.get('/lab2/view', async (req, res) => {
   try {
     const result = await pool.query('SELECT * FROM xss_comments ORDER BY created_at DESC');

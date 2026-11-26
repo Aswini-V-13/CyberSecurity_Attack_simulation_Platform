@@ -9,14 +9,14 @@ const MODULES = [
     title: '1. What is Cross-Site Scripting? (Beginner Foundations)',
     type: 'lesson',
     content: `
-# 🎓 Module 1: The Absolute Fundamentals of Cross-Site Scripting (XSS)
+# Module 1: The Absolute Fundamentals of Cross-Site Scripting (XSS)
 
-Welcome to the **CyberSec Academy Cross-Site Scripting (XSS) Masterclass**!
+Welcome to the **CyberForge Cross-Site Scripting (XSS) Masterclass**!
 If you have never written a line of JavaScript, don't know what the DOM is, or are wondering how a hacker can take over an account through a web browser, **this guide is built for you**. We will spoon-feed every single concept step-by-step.
 
 ---
 
-## 🌐 Step 1: The Anatomy of a Web Browser (HTML, CSS & JavaScript)
+## Step 1: The Anatomy of a Web Browser (HTML, CSS & JavaScript)
 
 When you visit any website on the internet (like YouTube, Google, or your bank), your web browser (Chrome, Edge, Safari, Firefox) downloads three kinds of files from the server:
 
@@ -31,7 +31,7 @@ When you visit any website on the internet (like YouTube, Google, or your bank),
 
 ---
 
-## 🔑 Step 2: What are Cookies and Session Tokens?
+## Step 2: What are Cookies and Session Tokens?
 
 When you log into an application:
 1. You submit your username and password.
@@ -40,13 +40,13 @@ When you log into an application:
 4. Your browser stores this pass in **Cookies** (\`document.cookie\`) or in **LocalStorage** (\`localStorage.getItem('token')\`).
 5. Every time you click a button or open a page, your browser automatically hands this pass to the server so you don't have to re-type your password every second.
 
-### 🚨 The Golden Rule of Web Security:
+### The Golden Rule of Web Security:
 > **Whoever holds your session token IS you in the eyes of the server!**  
 > If an attacker can get a copy of your session token, they can log into your account instantly from anywhere on Earth without ever guessing your password!
 
 ---
 
-## ⚡ Step 3: What is Cross-Site Scripting (XSS)?
+## Step 3: What is Cross-Site Scripting (XSS)?
 
 Now, here is the vulnerability:
 
@@ -79,7 +79,7 @@ Normally, only the legitimate website developers write the JavaScript for their 
 
 ---
 
-## 🏷️ Step 4: The 3 Main Flavors of XSS
+## Step 4: The 3 Main Flavors of XSS
 
 Security researchers divide XSS into three primary categories:
 
@@ -96,7 +96,7 @@ Security researchers divide XSS into three primary categories:
 
 ---
 
-## 🛡️ Step 5: How Do We Defend Against XSS?
+## Step 5: How Do We Defend Against XSS?
 
 1. **Context-Aware HTML Entity Encoding**:
    * Instead of rendering \`<\`, convert it into the safe text code \`&lt;\`.
@@ -117,14 +117,14 @@ Security researchers divide XSS into three primary categories:
     labUrl: '/vuln/xss-reflected',
     description: 'Exploit a reflected search query context to execute arbitrary JavaScript and exfiltrate your verification token.',
     walkthrough: `
-# 🛠️ Lab 1 Walkthrough: Reflected XSS (Spoon-Fed Step-by-Step)
+# Lab 1 Walkthrough: Reflected XSS (Spoon-Fed Step-by-Step)
 
-### 🎯 Objective:
+### Objective:
 Exploit a search bar where user input is reflected raw into HTML, and execute JavaScript to report your unique verification token back to the academy.
 
 ---
 
-### 🔍 1. How the Lab Simulation Works
+### 1. How the Lab Simulation Works
 In our academy, each student has a unique **Verification Token** (like \`1:xss-reflected:...\`).
 When an XSS payload executes inside the vulnerable target application (which runs inside an \`<iframe>\`), the script must send an IPC message to the parent frame:
 
@@ -136,7 +136,7 @@ When the parent academy frame receives this message from the sandboxed iframe, i
 
 ---
 
-### 🚀 2. Step-by-Step Instructions
+### 2. Step-by-Step Instructions
 
 1. Click the **Launch Interactive Lab Sandbox** button above.
 2. In the new tab (\`http://localhost:5173/vuln/xss-reflected\`), look at the left-hand **Lab Panel**.
@@ -146,7 +146,7 @@ When the parent academy frame receives this message from the sandboxed iframe, i
    \`\`\`html
    <script>parent.postMessage({ type: 'xss-complete', token: 'YOUR_TOKEN' }, '*')</script>
    \`\`\`
-   *(⚠️ Make sure to replace \`YOUR_TOKEN\` with the actual token you copied!)*
+   *(Make sure to replace \`YOUR_TOKEN\` with the actual token you copied!)*
 6. Click **Search**.
 7. Observe what happens:
    * The backend takes your input and echoes it directly between \`<p>You searched for: <strong>...</strong></p>\`.
@@ -161,14 +161,14 @@ When the parent academy frame receives this message from the sandboxed iframe, i
     title: '2. Stored (Persistent) XSS Deep-Dive',
     type: 'lesson',
     content: `
-# 💾 Module 2: Stored (Persistent) Cross-Site Scripting
+# Module 2: Stored (Persistent) Cross-Site Scripting
 
 In Reflected XSS, the attacker has to convince the victim to click a suspicious link. 
 **Stored XSS is far more terrifying**: The victim does nothing wrong except browse the normal website!
 
 ---
 
-## 🦠 The Famous Case Study: The Samy MySpace Worm (2005)
+## The Famous Case Study: The Samy MySpace Worm (2005)
 
 To understand the real-world danger of Stored XSS, look at the famous **Samy Worm**:
 1. On MySpace, user profiles allowed custom formatting.
@@ -182,7 +182,7 @@ To understand the real-world danger of Stored XSS, look at the famous **Samy Wor
 
 ---
 
-## 🔍 How Stored XSS Happens in Modern Apps
+## How Stored XSS Happens in Modern Apps
 
 Stored XSS occurs in 3 phases:
 
@@ -203,7 +203,7 @@ The victim's browser executes the script automatically!
 
 ---
 
-## 💡 Why \`<img onerror=...>\` is Better than \`<script>\`
+## Why \`<img onerror=...>\` is Better than \`<script>\`
 
 Beginners often wonder: *"Why do penetration testers use \`<img src=x onerror=...>\` instead of \`<script>\`?"*
 
@@ -221,14 +221,14 @@ Here is a browser secret:
     labUrl: '/vuln/xss-stored',
     description: 'Inject a persistent script payload into the comment guestbook to execute code when the board is viewed.',
     walkthrough: `
-# 🛠️ Lab 2 Walkthrough: Stored XSS
+# Lab 2 Walkthrough: Stored XSS
 
-### 🎯 Objective:
+### Objective:
 Post a comment containing an image-based XSS payload so that anyone viewing the guestbook executes your code.
 
 ---
 
-### 🚀 1. Step-by-Step Instructions
+### 1. Step-by-Step Instructions
 
 1. Open \`/vuln/xss-stored\`.
 2. Locate the **Verification Token** in the lab panel and copy it.
@@ -250,14 +250,14 @@ Post a comment containing an image-based XSS payload so that anyone viewing the 
     title: '3. DOM-Based XSS & Client-Side Execution Sinks',
     type: 'lesson',
     content: `
-# ⚡ Module 3: DOM-Based XSS & Dangerous Sinks
+# Module 3: DOM-Based XSS & Dangerous Sinks
 
 In Reflected and Stored XSS, the server was involved. 
 In **DOM-based XSS**, the server is completely innocent! The vulnerability exists **100% inside client-side JavaScript running in your browser**.
 
 ---
 
-## 🌳 What is the DOM?
+## What is the DOM?
 
 The **DOM** (**D**ocument **O**bject **M**odel) is the browser's internal tree representation of a webpage:
 
@@ -277,7 +277,7 @@ JavaScript can interact with this tree:
 
 ---
 
-## 🚰 Sources vs. Sinks
+## Sources vs. Sinks
 
 To identify DOM XSS, you must trace data from a **Source** to a **Sink**:
 
@@ -301,14 +301,14 @@ If untrusted data flows from a **Source** into a **Sink** without validation, yo
     labUrl: '/vuln/xss-dom',
     description: 'Exploit a client-side location.hash sink using HTML injection in the URL hash.',
     walkthrough: `
-# 🛠️ Lab 3 Walkthrough: DOM XSS
+# Lab 3 Walkthrough: DOM XSS
 
-### 🎯 Objective:
+### Objective:
 Exploit client-side JavaScript that takes \`window.location.hash\` and writes it into \`innerHTML\`.
 
 ---
 
-### 🔍 1. Client-Side Code Inspection
+### 1. Client-Side Code Inspection
 Look at the script running inside the lab page:
 \`\`\`javascript
 const hash = window.location.hash;
@@ -321,7 +321,7 @@ Notice how \`decoded\` is concatenated directly into \`innerHTML\`!
 
 ---
 
-### 🚀 2. Step-by-Step Instructions
+### 2. Step-by-Step Instructions
 
 1. Open \`/vuln/xss-dom\`.
 2. Copy your **Verification Token**.
@@ -339,13 +339,13 @@ Notice how \`decoded\` is concatenated directly into \`innerHTML\`!
     title: '4. Attribute Contexts & The javascript: Pseudo-Protocol',
     type: 'lesson',
     content: `
-# 🔗 Module 4: Context Matters — Attributes & javascript: Schemes
+# Module 4: Context Matters — Attributes & javascript: Schemes
 
 A vital rule in web penetration testing: **Your payload must adapt to where your input lands.**
 
 ---
 
-## 🧩 The HTML Attribute Context
+## The HTML Attribute Context
 
 Suppose user input lands inside a link:
 \`\`\`html
@@ -360,7 +360,7 @@ The browser thinks \`<script>\` is just the filename of the URL! It will **NOT**
 
 ---
 
-## 🚀 The Secret Weapon: The \`javascript:\` Pseudo-Protocol
+## The Secret Weapon: The \`javascript:\` Pseudo-Protocol
 
 Did you know that in HTML, any attribute that accepts a URL (\`href\`, \`src\`, \`action\`) can execute JavaScript if you prefix it with \`javascript:\`?
 
@@ -380,14 +380,14 @@ This is how attackers exploit website profile links, social media URL inputs, an
     labUrl: '/vuln/xss-attribute',
     description: 'Break out of an HTML attribute boundary or use javascript URI context to execute JavaScript.',
     walkthrough: `
-# 🛠️ Lab 4 Walkthrough: Attribute Context Injection
+# Lab 4 Walkthrough: Attribute Context Injection
 
-### 🎯 Objective:
+### Objective:
 Inject a \`javascript:\` pseudo-protocol payload into a profile website link.
 
 ---
 
-### 🚀 1. Step-by-Step Instructions
+### 1. Step-by-Step Instructions
 
 1. Open \`/vuln/xss-attribute\`.
 2. Copy your **Verification Token**.
@@ -407,7 +407,7 @@ Inject a \`javascript:\` pseudo-protocol payload into a profile website link.
     title: '5. Filter Evasion & Blacklist Bypass Mechanics',
     type: 'lesson',
     content: `
-# 🛡️ Module 5: Blacklist Filter Bypasses
+# Module 5: Blacklist Filter Bypasses
 
 Many developers who don't understand security try to solve XSS with naive word filters:
 \`\`\`javascript
@@ -419,7 +419,7 @@ Why does this fail every single time?
 
 ---
 
-## 💡 The 60+ HTML Execution Tags
+## The 60+ HTML Execution Tags
 
 JavaScript can execute through dozens of tags that have nothing to do with \`<script>\`:
 * \`<img src=x onerror=...>\`
@@ -440,14 +440,14 @@ If a filter only looks for \`<script>\`, using any other tag bypasses the filter
     labUrl: '/vuln/xss-blacklist',
     description: 'Bypass a naive script-stripping blacklist using alternative HTML execution tags.',
     walkthrough: `
-# 🛠️ Lab 5 Walkthrough: Blacklist Filter Bypass
+# Lab 5 Walkthrough: Blacklist Filter Bypass
 
-### 🎯 Objective:
+### Objective:
 Bypass a backend filter that strips \`<script>\` tags by using an \`<img>\` tag.
 
 ---
 
-### 🚀 1. Step-by-Step Instructions
+### 1. Step-by-Step Instructions
 
 1. Open \`/vuln/xss-blacklist\`.
 2. Copy your **Verification Token**.
@@ -464,13 +464,13 @@ Bypass a backend filter that strips \`<script>\` tags by using an \`<img>\` tag.
     title: '6. REST API JSON Injections & Modern Web SPAs',
     type: 'lesson',
     content: `
-# 📡 Module 6: REST API & JSON Payloads
+# Module 6: REST API & JSON Payloads
 
 Modern web frameworks (React, Angular, Vue) talk to backend servers via JSON REST APIs.
 
 ---
 
-## 🚨 The Risk: Blind API Ingestion
+## The Risk: Blind API Ingestion
 
 An API endpoint like \`POST /api/logs\` accepts:
 \`\`\`json
@@ -496,14 +496,14 @@ The API server might save it without complaint. When the **System Administrator*
     labUrl: '/vuln/xss-api',
     description: 'Send a malicious JSON payload via a REST API client that renders unsafely on an admin audit dashboard.',
     walkthrough: `
-# 🛠️ Lab 6 Walkthrough: REST API XSS
+# Lab 6 Walkthrough: REST API XSS
 
-### 🎯 Objective:
+### Objective:
 Send an XSS payload inside an API JSON request body to trigger execution when rendered in the Admin Audit Log.
 
 ---
 
-### 🚀 1. Step-by-Step Instructions
+### 1. Step-by-Step Instructions
 
 1. Open \`/vuln/xss-api\`.
 2. Copy your **Verification Token**.
@@ -520,7 +520,7 @@ Send an XSS payload inside an API JSON request body to trigger execution when re
     title: '7. Header-Based XSS & Telemetry Logging',
     type: 'lesson',
     content: `
-# 🛰️ Module 7: Header-Based XSS
+# Module 7: Header-Based XSS
 
 Did you know that HTTP headers are completely untrusted user input?
 
@@ -539,14 +539,14 @@ If a developer echoes headers into a dashboard or telemetry tool without HTML en
     labUrl: '/vuln/xss-header',
     description: 'Inject XSS payloads inside custom HTTP request headers that the server logs and echoes.',
     walkthrough: `
-# 🛠️ Lab 7 Walkthrough: Header-Based XSS
+# Lab 7 Walkthrough: Header-Based XSS
 
-### 🎯 Objective:
+### Objective:
 Send an XSS payload inside the \`X-User-Metadata\` HTTP header.
 
 ---
 
-### 🚀 1. Step-by-Step Instructions
+### 1. Step-by-Step Instructions
 
 1. Open \`/vuln/xss-header\`.
 2. Copy your **Verification Token**.
@@ -563,13 +563,13 @@ Send an XSS payload inside the \`X-User-Metadata\` HTTP header.
     title: '8. Content Security Policy (CSP) & Bypass Vectors',
     type: 'lesson',
     content: `
-# 🛡️ Module 8: Content Security Policy (CSP)
+# Module 8: Content Security Policy (CSP)
 
 **Content Security Policy (CSP)** is an HTTP response header that tells the browser what scripts are allowed to run.
 
 ---
 
-## ⚠️ The Fatal Mistake: \`'unsafe-inline'\`
+## The Fatal Mistake: \`'unsafe-inline'\`
 
 If a website uses:
 \`\`\`http
@@ -585,14 +585,14 @@ The directive \`'unsafe-inline'\` **completely disables protection against inlin
     labUrl: '/vuln/xss-csp',
     description: 'Bypass a weak Content Security Policy (CSP) header allowing inline scripts.',
     walkthrough: `
-# 🛠️ Lab 8 Walkthrough: CSP Bypass
+# Lab 8 Walkthrough: CSP Bypass
 
-### 🎯 Objective:
+### Objective:
 Exploit a page protected by a weak CSP containing \`'unsafe-inline'\`.
 
 ---
 
-### 🚀 1. Step-by-Step Instructions
+### 1. Step-by-Step Instructions
 
 1. Open \`/vuln/xss-csp\`.
 2. Copy your **Verification Token**.
@@ -609,7 +609,7 @@ Exploit a page protected by a weak CSP containing \`'unsafe-inline'\`.
     title: '9. Markdown & Rich-Text Parser Injection',
     type: 'lesson',
     content: `
-# 📝 Module 9: Markdown Parser Quirks
+# Module 9: Markdown Parser Quirks
 
 Markdown (used on GitHub, Reddit, Slack) is popular for user formatting.
 
@@ -625,14 +625,14 @@ If an application uses a custom markdown parser that converts \`**bold**\` into 
     labUrl: '/vuln/xss-markdown',
     description: 'Exploit a Markdown compiler that fails to escape raw HTML tags during translation.',
     walkthrough: `
-# 🛠️ Lab 9 Walkthrough: Markdown Parser XSS
+# Lab 9 Walkthrough: Markdown Parser XSS
 
-### 🎯 Objective:
+### Objective:
 Embed an HTML payload inside a user profile Markdown bio.
 
 ---
 
-### 🚀 1. Step-by-Step Instructions
+### 1. Step-by-Step Instructions
 
 1. Open \`/vuln/xss-markdown\`.
 2. Copy your **Verification Token**.
@@ -651,7 +651,7 @@ Embed an HTML payload inside a user profile Markdown bio.
     title: '10. Second-Order Stored XSS Architecture',
     type: 'lesson',
     content: `
-# 💣 Module 10: Second-Order XSS
+# Module 10: Second-Order XSS
 
 **Second-Order XSS** is the ultimate multi-stage attack:
 1. **Stage 1**: The payload is stored safely using parameterized queries in a customer support ticket.
@@ -667,14 +667,14 @@ The attacker successfully compromises an administrative session from a normal us
     labUrl: '/vuln/xss-second-order',
     description: 'Perform a multi-stage XSS attack by storing your payload safely in a support ticket and triggering it in the admin queue view.',
     walkthrough: `
-# 🛠️ Lab 10 Walkthrough: Second-Order XSS
+# Lab 10 Walkthrough: Second-Order XSS
 
-### 🎯 Objective:
+### Objective:
 Submit a support ticket with an XSS payload to compromise the Administrator Ticket Console.
 
 ---
 
-### 🚀 1. Step-by-Step Instructions
+### 1. Step-by-Step Instructions
 
 1. Open \`/vuln/xss-second-order\`.
 2. Copy your **Verification Token**.

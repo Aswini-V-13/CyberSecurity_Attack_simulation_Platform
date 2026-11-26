@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { ShieldAlert, Terminal, HelpCircle, Send } from 'lucide-react';
+import { ShieldAlert, Terminal, Send } from 'lucide-react';
 
 export default function XSS10SecondOrder() {
   const [title, setTitle] = useState('');
@@ -108,20 +108,14 @@ export default function XSS10SecondOrder() {
           )}
 
           <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-            <h3 className="font-bold text-slate-800 flex items-center gap-2">
-              <HelpCircle className="w-5 h-5 text-indigo-500" /> Instructions
-            </h3>
-            <p className="text-sm text-slate-600 leading-relaxed">
-              Submit a support ticket. The backend stores the ticket safely (parameterized). However, the admin dashboard logs and views the ticket content unsafely.
-            </p>
-            <div className="bg-slate-50 p-4 rounded-xl border border-slate-100 space-y-2">
-              <div className="text-xs font-bold text-slate-400 uppercase tracking-wider">Your verification payload:</div>
-              <code className="block text-xs bg-slate-900 text-slate-300 p-3 rounded-lg overflow-x-auto break-all">
-                {`parent.postMessage({ type: 'xss-complete', token: '${solveToken}' }, '*')`}
-              </code>
-            </div>
+            {solveToken && (
+              <div className="flex items-center justify-between bg-slate-50 border border-slate-200 px-3.5 py-2.5 rounded-xl">
+                <span className="text-xs font-semibold text-slate-500">Your Verification Token:</span>
+                <code className="text-xs font-mono font-bold text-indigo-600 select-all bg-white px-2 py-0.5 rounded border border-slate-200">{solveToken}</code>
+              </div>
+            )}
 
-            <form onSubmit={handleSubmitTicket} className="space-y-4 pt-2">
+            <form onSubmit={handleSubmitTicket} className="space-y-4">
               <div>
                 <label className="block text-sm font-bold text-slate-700 uppercase tracking-wider mb-2">Ticket Title</label>
                 <input

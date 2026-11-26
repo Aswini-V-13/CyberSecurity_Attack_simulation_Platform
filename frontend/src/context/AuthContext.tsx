@@ -23,39 +23,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [refreshToken, setRefreshToken] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
-  useEffect(() => {
-    const storedToken = localStorage.getItem('token');
-    const storedUser = localStorage.getItem('user');
-    const storedRefreshToken = localStorage.getItem('refreshToken');
-
-    if (storedToken && storedUser) {
-      setToken(storedToken);
-      if (storedRefreshToken) {
-        setRefreshToken(storedRefreshToken);
-      }
-      try {
-        setUser(JSON.parse(storedUser));
-      } catch (e) {
-        localStorage.removeItem('token');
-        localStorage.removeItem('user');
-        localStorage.removeItem('refreshToken');
-      }
-    }
-    setIsLoading(false);
-  }, []);
-
-  const login = (newToken: string, newUser: User, newRefreshToken?: string) => {
-    localStorage.setItem('token', newToken);
-    localStorage.setItem('user', JSON.stringify(newUser));
-    setToken(newToken);
-    setUser(newUser);
-
-    if (newRefreshToken) {
-      localStorage.setItem('refreshToken', newRefreshToken);
-      setRefreshToken(newRefreshToken);
-    }
-  };
-
   const logout = async () => {
     const currentRefreshToken = localStorage.getItem('refreshToken') || refreshToken;
     if (currentRefreshToken) {
@@ -78,6 +45,50 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(null);
   };
 
+  useEffect(() => {
+    const storedToken = localStorage.getItem('token');
+    const storedUser = localStorage.getItem('user');
+    const storedRefreshToken = localStorage.getItem('refreshToken');
+
+    if (storedToken && storedUser) {
+      setToken(storedToken);
+      if (storedRefreshToken) {
+        setRefreshToken(storedRefreshToken);
+      }
+      try {
+        setUser(JSON.parse(storedUser));
+      } catch (e) {
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
+        localStorage.removeItem('refreshToken');
+      }
+    }
+    setIsLoading(false);
+  }, []);
+
+  // Listen for global session expiration event across windows/components
+  useEffect(() => {
+    const handleExpired = () => {
+      logout();
+      window.location.href = '/login?expired=true';
+    };
+
+    window.addEventListener('csa:session_expired', handleExpired);
+    return () => window.removeEventListener('csa:session_expired', handleExpired);
+  }, [refreshToken]);
+
+  const login = (newToken: string, newUser: User, newRefreshToken?: string) => {
+    localStorage.setItem('token', newToken);
+    localStorage.setItem('user', JSON.stringify(newUser));
+    setToken(newToken);
+    setUser(newUser);
+
+    if (newRefreshToken) {
+      localStorage.setItem('refreshToken', newRefreshToken);
+      setRefreshToken(newRefreshToken);
+    }
+  };
+
   return (
     <AuthContext.Provider value={{ user, token, refreshToken, login, logout, isLoading }}>
       {children}
@@ -92,3 +103,4 @@ export function useAuth() {
   }
   return context;
 }
+

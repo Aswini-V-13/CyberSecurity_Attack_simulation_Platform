@@ -1,4 +1,4 @@
-# 🛡️ CyberSec Academy — Enterprise Cybersecurity Learning & SOC Telemetry Portal
+# 🛡️ CyberForge — Enterprise Cybersecurity Learning & SOC Telemetry Portal
 
 > **Interactive, Vulnerable-by-Design Cyber Training Platform** featuring 20 hands-on offensive sandboxes (SQL Injection & Cross-Site Scripting), AAA gaming-grade 3D celebration badge claim flows, strict progression gating, student operator dossiers, and an advanced SOC (Security Operations Center) Instructor Command Center.
 
@@ -32,7 +32,7 @@
 
 ## 🛠️ Overview & Tech Stack
 
-CyberSec Academy simulates a high-security tactical cyber operations center paired with vulnerable educational targets:
+CyberForge simulates a high-security tactical cyber operations center paired with vulnerable educational targets:
 
 | Layer | Technology | Key Libraries / Roles |
 | :--- | :--- | :--- |
@@ -261,16 +261,11 @@ The application comes pre-configured with the following default accounts for tes
 - **Email**: `admin@csa.local`
 - **Password**: `admin123`
 - **Role**: `ADMIN`
-- **Privileges**: Access to SOC Command Center, operator provisioning, telemetry inspection, broadcast alerts, approve/freeze/kick accounts.
+- **Privileges**: Access to SOC Command Center, operator provisioning, telemetry inspection, broadcast 
+alerts, approve/freeze/kick accounts.
 
-### 2. Enrolled Student Cadet
-- **URL**: `http://localhost:5173`
-- **Email**: `josh@gmail.com`
-- **Password**: `josh123`
-- **Role**: `STUDENT`
-- **State**: Approved, 7 completed labs, has unclaimed badges waiting for 3D claim showcase.
 
-### 3. Registering New Students
+### 2. Registering New Students
 - Students who register via `/register` default to `STUDENT` role with `isApproved = false` (Pending Clearance) unless enrolled directly by an Admin via the **Enroll Operator** tool.
 
 ---

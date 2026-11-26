@@ -4,7 +4,7 @@ const BADGES = [
   {
     slug: 'first-blood',
     name: 'First Blood',
-    description: 'Breached your very first security sandbox on CyberSec Academy.',
+    description: 'Breached your very first security sandbox on CyberForge.',
     category: 'GENERAL',
     tier: 'BRONZE',
     criteriaType: 'TOTAL_COUNT',
@@ -125,7 +125,7 @@ const BADGES = [
   {
     slug: 'grandmaster',
     name: 'Grandmaster of Web Exploits',
-    description: 'Achieved 100% completion of the entire CyberSec Academy curriculum (20/20 labs).',
+    description: 'Achieved 100% completion of the entire CyberForge curriculum (20/20 labs).',
     category: 'MILESTONE',
     tier: 'DIAMOND',
     criteriaType: 'TOTAL_COUNT',

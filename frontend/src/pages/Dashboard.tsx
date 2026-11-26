@@ -1,13 +1,15 @@
 import { useState, useEffect } from 'react';
-import { Link, Navigate } from 'react-router-dom';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { Database, ShieldAlert, CheckCircle2, ArrowRight, Award, Flame, Trophy, Zap, Shield, Sparkles, Clock, Target, Calendar } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { BadgeEmblem } from '../components/badges/BadgeEmblem';
 import { BadgeUnlockModal, UnlockedBadge } from '../components/badges/BadgeUnlockModal';
 import { RewardFlightAnimation } from '../components/badges/RewardFlightAnimation';
+import { MasterCertificateModal } from '../components/certificate/MasterCertificateModal';
 
 export default function Dashboard() {
-  const { user } = useAuth();
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
 
   // Strict role separation: Admins are ALWAYS directed to SOC Command Center
   if (user?.role === 'ADMIN') {
@@ -20,6 +22,7 @@ export default function Dashboard() {
   const [badgeFilter, setBadgeFilter] = useState<'ALL' | 'CLAIMABLE' | 'UNLOCKED' | 'LOCKED'>('ALL');
   const [selectedBadgeModal, setSelectedBadgeModal] = useState<UnlockedBadge[] | null>(null);
   const [flyingReward, setFlyingReward] = useState<{ badge: UnlockedBadge; updatedUser?: any } | null>(null);
+  const [showMasterCertModal, setShowMasterCertModal] = useState(false);
   const [badgePulse, setBadgePulse] = useState(false);
   const [xpPulse, setXpPulse] = useState(false);
 
@@ -32,6 +35,11 @@ export default function Dashboard() {
       const pRes = await fetch('http://localhost:3000/api/progress', {
         headers: { 'Authorization': `Bearer ${token}` }
       });
+      if (pRes.status === 401) {
+        logout();
+        navigate('/login?expired=true');
+        return;
+      }
       const pData = await pRes.json();
       if (pData.ok && Array.isArray(pData.progress)) {
         setProgress(pData.progress);
@@ -41,6 +49,11 @@ export default function Dashboard() {
       const gRes = await fetch('http://localhost:3000/api/gamification/summary', {
         headers: { 'Authorization': `Bearer ${token}` }
       });
+      if (gRes.status === 401) {
+        logout();
+        navigate('/login?expired=true');
+        return;
+      }
       const gData = await gRes.json();
       if (gData.ok) {
         setGamification(gData);
@@ -69,6 +82,7 @@ export default function Dashboard() {
   const sqliCompletedCount = progress.filter(p => p.completed && p.lab?.slug?.startsWith('sqli-')).length;
   const xssCompletedCount = progress.filter(p => p.completed && p.lab?.slug?.startsWith('xss-')).length;
   const totalCompleted = progress.filter(p => p.completed).length;
+  const isMasterCompleted = progress.some(p => p.completed && p.lab?.slug === 'chained-final-exam');
 
   const userStats = gamification?.user;
   const badgesList = gamification?.badges || [];
@@ -656,6 +670,44 @@ export default function Dashboard() {
               </div>
             </Link>
 
+            {/* Master Capstone Chained Lab Banner */}
+            <div className="col-span-1 md:col-span-2 relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-950/60 via-slate-900 to-purple-950/60 border border-indigo-500/30 p-8 shadow-2xl group hover:border-indigo-500/50 transition-all">
+              <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative z-10">
+                <div className="space-y-2 max-w-2xl">
+                  <div className="flex items-center gap-2">
+                    <span className="px-3 py-1 rounded-full bg-gradient-to-r from-amber-500/20 to-orange-500/20 text-amber-300 border border-amber-500/30 text-[10px] font-mono font-bold uppercase tracking-widest">
+                      ⚡ CAPSTONE MASTER LAB
+                    </span>
+                    <span className="text-xs font-mono text-slate-400">Chained Exploit Simulation</span>
+                  </div>
+                  <h3 className="text-2xl font-black text-white tracking-tight">
+                    Operation Titan Breach: Real-Time Enterprise Perimeter
+                  </h3>
+                  <p className="text-slate-400 text-xs leading-relaxed">
+                    Test your end-to-end skills against a live enterprise target: Titan Dynamics. Chain SQL Injection database reconnaissance with Stored XSS execution against the SOC Compliance Auditor session. Zero walkthroughs — full realism.
+                  </p>
+                </div>
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 flex-shrink-0">
+                  {isMasterCompleted && (
+                    <button
+                      onClick={() => setShowMasterCertModal(true)}
+                      className="px-5 py-3.5 rounded-xl bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 hover:from-amber-400 hover:to-amber-300 text-slate-950 font-mono font-black text-xs shadow-xl shadow-amber-500/20 flex items-center justify-center gap-2 hover:scale-105 transition-all"
+                    >
+                      <Award className="w-4 h-4" />
+                      <span>View Certificate</span>
+                    </button>
+                  )}
+                  <Link
+                    to="/vuln/chained-final-exam"
+                    className="px-6 py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 via-indigo-500 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-mono font-bold text-xs shadow-xl shadow-indigo-600/30 flex items-center justify-center gap-2 group-hover:scale-105 transition-all"
+                  >
+                    <span>{isMasterCompleted ? 'Review Master Lab' : 'Launch Master Target'}</span>
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+
           </div>
         </div>
       )}
@@ -748,6 +800,14 @@ export default function Dashboard() {
             setFlyingReward(null);
             fetchDashboardData();
           }}
+        />
+      )}
+
+      {/* Official Master Certificate Modal */}
+      {showMasterCertModal && (
+        <MasterCertificateModal
+          onClose={() => setShowMasterCertModal(false)}
+          studentName={user?.email ? user.email.split('@')[0].toUpperCase() : undefined}
         />
       )}
 

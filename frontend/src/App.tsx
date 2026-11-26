@@ -30,6 +30,7 @@ import XSS07Header from './pages/labs/XSS07Header';
 import XSS08Csp from './pages/labs/XSS08Csp';
 import XSS09Markdown from './pages/labs/XSS09Markdown';
 import XSS10SecondOrder from './pages/labs/XSS10SecondOrder';
+import ChainedFinalExam from './pages/vuln/ChainedFinalExam';
 
 import Layout from './layouts/Layout';
 import VulnLayout from './layouts/VulnLayout';
@@ -40,7 +41,7 @@ import ProtectedRoute from './components/ProtectedRoute';
 function App() {
   return (
     <AuthProvider>
-      <BrowserRouter>
+      <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <Routes>
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
@@ -82,6 +83,7 @@ function App() {
               <Route path="xss-csp" element={<XSS08Csp />} />
               <Route path="xss-markdown" element={<XSS09Markdown />} />
               <Route path="xss-second-order" element={<XSS10SecondOrder />} />
+              <Route path="chained-final-exam" element={<ChainedFinalExam />} />
             </Route>
           </Route>
         </Routes>

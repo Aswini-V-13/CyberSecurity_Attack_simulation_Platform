@@ -103,6 +103,11 @@ const ALL_LABS = [
     slug: 'xss-second-order',
     title: 'XSS Lab 10: Second-Order Stored XSS',
     description: 'Multi-stage XSS stored safely in support tickets and triggered unsafely in admin queue.'
+  },
+  {
+    slug: 'chained-final-exam',
+    title: 'Master Capstone: Operation Titan Breach',
+    description: 'Chained exploitation: SQLi reconnaissance and exfiltration paired with Stored XSS execution against the SOC Auditor.'
   }
 ];
 

@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { Send, Terminal, HelpCircle, CheckCircle } from 'lucide-react';
+import { Send, Terminal, CheckCircle, RotateCcw } from 'lucide-react';
 
 export default function XSS02Stored() {
   const [comment, setComment] = useState('');
@@ -67,6 +67,15 @@ export default function XSS02Stored() {
     }
   };
 
+  const handleReset = async () => {
+    try {
+      await fetch('http://localhost:3000/api/sims/xss/lab2/reset', { method: 'POST' });
+      setIframeKey(prev => prev + 1);
+    } catch (err) {
+      setError('Failed to clear comments.');
+    }
+  };
+
   return (
     <div className="min-h-full bg-slate-50 font-sans p-6">
       <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -96,32 +105,29 @@ export default function XSS02Stored() {
           )}
 
           <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-            <h3 className="font-bold text-slate-800 flex items-center gap-2">
-              <HelpCircle className="w-5 h-5 text-indigo-500" /> Instructions
-            </h3>
-            <p className="text-sm text-slate-600 leading-relaxed">
-              Comments submitted to this guestbook are stored permanently in the database and rendered directly on screen without escaping.
-            </p>
-            <div className="bg-slate-50 p-4 rounded-xl border border-slate-100 space-y-2">
-              <div className="text-xs font-bold text-slate-400 uppercase tracking-wider">Recommended Exploit Payload:</div>
-              <code className="block text-xs bg-slate-900 text-emerald-400 p-3 rounded-lg overflow-x-auto break-all font-mono select-all">
-                {`<img src=x onerror="parent.postMessage({ type: 'xss-complete' }, '*')">`}
-              </code>
-            </div>
-
-            <form onSubmit={handleSubmitComment} className="space-y-3 pt-2">
+            <form onSubmit={handleSubmitComment} className="space-y-3">
               <label className="block text-sm font-bold text-slate-700 uppercase tracking-wider">Submit Guestbook Comment</label>
               <textarea
                 value={comment}
                 onChange={e => setComment(e.target.value)}
-                placeholder="<img src=x onerror=... >"
+                placeholder="Enter guestbook comment..."
                 rows={3}
                 className="w-full px-4 py-3 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 font-mono text-xs"
                 required
               />
-              <button type="submit" className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-xl text-sm shadow-md transition-colors flex items-center justify-center gap-2">
-                <Send className="w-4 h-4" /> Post Comment
-              </button>
+              <div className="flex gap-3">
+                <button type="submit" className="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-xl text-sm shadow-md transition-colors flex items-center justify-center gap-2">
+                  <Send className="w-4 h-4" /> Post Comment
+                </button>
+                <button 
+                  type="button" 
+                  onClick={handleReset} 
+                  className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold rounded-xl text-sm transition-colors flex items-center gap-1.5"
+                  title="Clear all stored comments from database"
+                >
+                  <RotateCcw className="w-4 h-4" /> Clear Comments
+                </button>
+              </div>
             </form>
           </div>
         </div>
